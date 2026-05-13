@@ -1,0 +1,19 @@
+{
+  "total_train_patients": 258,
+  "total_val_patients": 86,
+  "total_patients": 344,
+  "volume_shape": [
+    128,
+    128,
+    128
+  ],
+  "num_classes": 4,
+  "mapping": "image_N.npy <-> BraTS20_Training_(N+1):03d (verified)",
+  "min_tumor_pixels_threshold": 50,
+  "total_train_slices_after_filter": 16255,
+  "total_val_slices_after_filter": 5572,
+  "avg_tumor_slices_per_patient_train": 63.00387596899225,
+  "avg_tumor_slices_per_patient_val": 64.79069767441861,
+  "text_words_median": 96,
+  "text_words_max": 153
+}

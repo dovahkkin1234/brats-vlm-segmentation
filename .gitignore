@@ -1,0 +1,18 @@
+﻿# Data (too big for git, regenerable from raw)
+data/
+outputs/slice_cache/
+outputs/combined_predictions/
+
+# Checkpoints (big binary files)
+checkpoints/*.pt
+
+# Caches
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Hugging Face cache
+.cache/
+
+# Environments
+.env

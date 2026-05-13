@@ -1,0 +1,47 @@
+{
+  "dataset": {
+    "name": "BraTS 2020 FLAIR + Text-BraTS 2020",
+    "total_patients_train": 258,
+    "total_patients_val": 86,
+    "total_train_slices": 16255,
+    "total_val_slices": 5572,
+    "volume_shape": "128 x 128 x 128 (preprocessed from 240x240x155)",
+    "mask_classes": "background (0), necrotic (1), edema (2), enhancing (3)"
+  },
+  "methodology": {
+    "segmentation_backbone": "EfficientNet-B4 UNet (ImageNet pretrained)",
+    "vlm_component": "OpenAI CLIP ViT-L/14 (text encoder, frozen)",
+    "fusion_mechanism": "Multi-head cross-attention with gated residual at UNet bottleneck",
+    "text_handling": "Long descriptions chunked into 2 halves of 77 tokens each (154 total)"
+  },
+  "training": {
+    "batch_size": 16,
+    "baseline_epochs": 9,
+    "full_epochs": 25,
+    "loss": "Dice + Focal + Boundary (combined)",
+    "optimizer": "AdamW with differential LRs for backbone vs fusion",
+    "mixed_precision": true,
+    "augmentation": "HFlip, VFlip, Rotate, Elastic, GridDistortion, BrightnessContrast, GaussNoise"
+  },
+  "results_baseline": {
+    "dice_wt": 0.8401,
+    "iou_wt": 0.758,
+    "precision": 0.8725,
+    "recall": 0.8508,
+    "hausdorff": 14.1156,
+    "dice_c1": 0.4571,
+    "dice_c2": 0.6725,
+    "dice_c3": 0.4551
+  },
+  "results_full": {
+    "dice_wt": 0.8438,
+    "iou_wt": 0.7617,
+    "precision": 0.8728,
+    "recall": 0.8548,
+    "hausdorff": 14.1642,
+    "dice_c1": 0.4672,
+    "dice_c2": 0.6773,
+    "dice_c3": 0.4645
+  },
+  "ablation_delta_dice_wt": 0.0037
+}

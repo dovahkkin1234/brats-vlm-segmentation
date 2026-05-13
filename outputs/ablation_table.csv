@@ -1,0 +1,9 @@
+Metric,Baseline (no text),Full (CLIP text),Delta
+Dice (whole tumor),0.8401,0.8438,+0.0037
+IoU (whole tumor),0.7580,0.7617,+0.0037
+Precision,0.8725,0.8728,+0.0003
+Recall,0.8508,0.8548,+0.0040
+Hausdorff,14.1156,14.1642,+0.0487
+Dice (necrotic),0.4571,0.4672,+0.0101
+Dice (edema),0.6725,0.6773,+0.0048
+Dice (enhancing),0.4551,0.4645,+0.0094
